@@ -21,7 +21,7 @@ public class Medico {
     private String nome;
     private String email;
     private String telefone;
-    private  String crm;
+    private String crm;
     private Boolean ativo;
 
     @Enumerated(EnumType.STRING)

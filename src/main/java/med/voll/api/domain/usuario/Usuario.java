@@ -1,6 +1,7 @@
 package med.voll.api.domain.usuario;
 
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -25,10 +26,17 @@ public class Usuario implements UserDetails {
     private int id;
     private String login;
     private String senha;
+    private Boolean ativo;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+    }
+
+    public Usuario(DadosCadastroUsuario dados){
+        this.login = dados.usuario();
+        this.senha = dados.senha();
+        this.ativo = true;
     }
 
     @Override
@@ -59,5 +67,15 @@ public class Usuario implements UserDetails {
     @Override
     public boolean isEnabled() {
         return UserDetails.super.isEnabled();
+    }
+
+    public void atualizarInformacoes(@Valid DadosAtualizarUsuario dados) {
+        if (dados.senha() != null){
+            this.senha = dados.senha();
+        }
+    }
+
+    public void excluir(){
+        this.ativo = false;
     }
 }
