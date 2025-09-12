@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -35,7 +36,7 @@ public class Usuario implements UserDetails {
 
     public Usuario(DadosCadastroUsuario dados){
         this.login = dados.usuario();
-        this.senha = dados.senha();
+        this.senha = BCrypt.hashpw(dados.senha(), BCrypt.gensalt(10)) ;
         this.ativo = true;
     }
 
@@ -71,7 +72,7 @@ public class Usuario implements UserDetails {
 
     public void atualizarInformacoes(@Valid DadosAtualizarUsuario dados) {
         if (dados.senha() != null){
-            this.senha = dados.senha();
+            this.senha = BCrypt.hashpw(dados.senha(), BCrypt.gensalt(10));
         }
     }
 
